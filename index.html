@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSD Solution | Smart Health Kit</title>
+<meta name="claude:search" content="SSD Solution product website for a portable Smart Health Kit offering ECG, blood pressure, temperature and pulse oximeter screening for clinics, primary health centres, homes and health camps. Visitors watch a heartbeat loader, explore 3D floating vitals cards, live device previews, steps, FAQs and send an enquiry on WhatsApp. Light cream and fresh green design, like a modern healthcare app landing page.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, calm and trustworthy; a modern health app landing page.
+   IDEA: a vitals monitor that comes to the patient; the kit floats in 3D with live readings orbiting it.
+   PICTURE: tilted 3D kit photo with floating ECG, SpO2, BP and temperature cards; PHC field photo later.
+   COLOUR and TYPE: cream ground, white cards, fresh green lead, deep green panels; device accents red, blue, orange, green. Plus Jakarta Sans.
+   LAYOUT: loader, floating nav, centred hero, marquee, bento devices, field section, steps, who, FAQ, green CTA with form, footer. */
+:root{color-scheme:light;--bg:#faf6ec;--bg2:#f3edde;--card:#fffdf8;--ink:#14261b;--mute:#5d6b62;--line:#e7dfcc;--g:#1f9d47;--g2:#0e4f27;--lime:#dff5b8;--ecg:#e5484d;--bp:#2f80d8;--tmp:#f08c1a;--spo:#1f9d47;--sh:0 24px 50px -24px rgba(30,50,30,.28)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0 0 .5em;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,110px) max(5vw,16px)}
+.lead{color:var(--mute);font-size:17px;max-width:60ch}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:700 15px "Plus Jakarta Sans",sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.pri{background:var(--g);color:#fff;box-shadow:0 10px 24px -10px var(--g)}.btn.pri:hover{background:#178a3c;transform:translateY(-2px)}
+.btn.ghost{border-color:var(--line);background:var(--card);color:var(--ink)}.btn.ghost:hover{border-color:var(--g)}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.js .rv{opacity:0;transform:perspective(900px) translateY(40px) rotateX(10deg);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#1b8a3d,#08361a 70%);color:#fff;transition:transform 1s cubic-bezier(.75,0,.2,1),border-radius 1s;animation:lout .01s 4s forwards}
+#loader.out{transform:translateY(-110%);border-radius:0 0 50% 50%/0 0 160px 160px}
+@keyframes lout{to{visibility:hidden}}
+.lc{display:grid;justify-items:center;gap:14px}
+.lc svg{width:min(420px,80vw);height:90px;overflow:visible}
+.lc path{fill:none;stroke:#b8ffc8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600;filter:drop-shadow(0 0 8px #7dff9a);animation:draw 1.6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lc b{font-size:22px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.lc img{width:34px;height:42px;object-fit:contain}
+#pct{position:absolute;right:max(5vw,20px);bottom:28px;font-size:clamp(40px,7vw,72px);font-weight:800;font-variant-numeric:tabular-nums;opacity:.9}
+#pct small{font-size:.4em}
+.ltag{position:absolute;left:max(5vw,20px);bottom:40px;font-size:14px;opacity:.75}
+</style>
+<div id="loader" aria-hidden="true">
+  <div class="lc">
+    <svg viewBox="0 0 420 90"><path d="M0 50h120l14-20 12 20h20l12-44 16 80 14-56 10 20h80l10-14 10 14h102"/></svg>
+    <b><img src="logo-t.png" alt="">SSD Solution</b>
+  </div>
+  <span class="ltag">Preparing your health check</span>
+  <span id="pct">0<small>%</small></span>
+</div>
+
+<style>
+.nav{position:sticky;top:12px;z-index:30;padding:0 max(3vw,12px)}
+.nav .wrap{display:flex;align-items:center;gap:14px;background:rgba(255,253,248,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 18px;box-shadow:0 10px 30px -18px rgba(30,50,30,.35)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-decoration:none;margin-right:auto}
+.brand img{width:30px;height:36px;object-fit:contain}
+.links{display:flex;gap:2px}
+.links a{text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mute)}
+.links a:hover,.links a.on{color:var(--ink);background:var(--bg2)}
+.menu{display:none;background:var(--bg2);border:0;color:var(--ink);border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer}
+@media(max-width:900px){.menu{display:block}.links{display:none;position:absolute;top:calc(100% + 8px);left:max(3vw,12px);right:max(3vw,12px);background:var(--card);flex-direction:column;padding:10px;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh)}.links.open{display:flex}.nav .btn{display:none}}
+</style>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo-t.png" alt="SSD Solution logo">SSD Solution</a>
+    <div class="links" id="links">
+      <a href="#services">Services</a><a href="#field">In the field</a><a href="#steps">How it works</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn pri" href="#contact">Book a check</a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<style>
+.hero{padding-top:clamp(40px,6vw,80px);padding-bottom:40px;background:radial-gradient(900px 420px at 50% 0,#e9f7d8 0,transparent 70%)}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--mute)}
+.pill i{display:inline-flex;gap:4px}.pill i b{width:8px;height:8px;border-radius:50%}
+.hero h1{font-size:clamp(38px,6.2vw,72px);font-weight:800;line-height:1.03;margin:22px auto 16px;max-width:14ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.scene{perspective:1600px;margin:clamp(40px,6vw,70px) auto 0;max-width:1000px;position:relative}
+.tilt{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,20deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;will-change:transform}
+.tilt>img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:28px;display:block;box-shadow:0 60px 90px -40px rgba(20,50,25,.55);border:6px solid #fff}
+.fc{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--sh);transform:translateZ(var(--z,80px));font-variant-numeric:tabular-nums}
+.fc>div{animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.fc small{display:block;color:var(--mute);font-size:13px;font-weight:600}
+.fc strong{font-size:26px;font-weight:800;white-space:nowrap}
+.fc strong span{font-size:13px;color:var(--mute);margin-left:3px}
+.f1{left:-5%;top:14%;--z:120px;background:var(--g2);color:#fff;border:0;width:200px}
+.f1 small{color:#b9e8c6}.f1 strong{font-size:40px}
+.f2{right:-6%;top:8%;--z:160px;width:250px}
+.f2 canvas{width:100%;height:56px;display:block}
+.f3{right:-4%;bottom:12%;--z:110px;display:flex;align-items:center;gap:12px}
+.f4{left:-3%;bottom:8%;--z:140px}
+.f5{left:40%;bottom:-6%;--z:90px}
+.ring{width:56px;height:56px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--g);font-weight:700;font-size:12px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.demo{font-size:13px;color:var(--mute);margin-top:64px}
+@media(max-width:760px){.f4,.f5{display:none}.f1{width:150px;left:-2%;top:-6%}.f1 strong{font-size:30px}.f2{width:180px;right:-2%;top:auto;bottom:-10%}.f3{right:-2%;top:-8%;bottom:auto}.fc{padding:10px 12px}.fc strong{font-size:20px}.scene{margin-bottom:30px}}
+@media(max-width:460px){.f3{display:none}.f1{top:auto;bottom:-12%}}
+</style>
+<header class="band hero center" id="top">
+  <div class="wrap">
+    <span class="pill"><i><b style="background:var(--ecg)"></b><b style="background:var(--bp)"></b><b style="background:var(--tmp)"></b><b style="background:var(--spo)"></b></i>ECG · BP · Temp · SpO₂ in one kit</span>
+    <h1>Your health, checked anywhere.</h1>
+    <p class="lead">A portable Smart Health Kit that brings four essential vital-sign checks to clinics, primary health centres, homes and health camps, in minutes.</p>
+    <div class="cta"><a class="btn pri" href="#contact">Book a health check →</a><a class="btn ghost" href="#services">Explore services</a></div>
+    <div class="scene" id="scene">
+      <div class="tilt" id="tilt">
+        <img src="kit.jpg" alt="Smart Health Kit case with ECG unit, BP monitor, thermometer and pulse oximeter">
+        <div class="fc f1"><div><small>Vitals in one case</small><strong>4 in 1</strong></div></div>
+        <div class="fc f2"><div><div style="display:flex;justify-content:space-between"><small>ECG trace</small><span class="live">LIVE</span></div><canvas class="trace" data-c="#e5484d"></canvas></div></div>
+        <div class="fc f3"><div style="display:flex;align-items:center;gap:12px"><svg class="ring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" stroke="#e3efe3"/><circle id="spRing" cx="30" cy="30" r="25" stroke="var(--g)" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157" style="transition:stroke-dashoffset 1s"/></svg><span><small>SpO₂</small><strong id="vSp">98<span>%</span></strong></span></div></div>
+        <div class="fc f4"><div><small>Blood pressure</small><strong id="vBp" style="color:var(--bp)">118/78<span>mmHg</span></strong></div></div>
+        <div class="fc f5"><div><small>Temperature</small><strong id="vT" style="color:var(--tmp)">36.7<span>°C</span></strong></div></div>
+      </div>
+    </div>
+    <p class="demo">Readings shown are demo values for illustration.</p>
+  </div>
+</header>
+
+<style>
+.mq{overflow:hidden;border-block:1px solid var(--line);background:var(--card);padding:18px 0;mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq div{display:flex;gap:44px;width:max-content;animation:mq 30s linear infinite;font-weight:700;color:var(--mute);font-size:17px;white-space:nowrap}
+.mq span::before{content:"✚";color:var(--g);margin-right:12px}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;perspective:1200px}
+.dev{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;transform-style:preserve-3d;transition:transform .2s ease-out,box-shadow .3s;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.dev:hover{box-shadow:var(--sh)}
+.dev.big{grid-column:span 2}
+.dev .hd{display:flex;align-items:center;gap:12px}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);flex:none}
+.ico svg{width:24px;height:24px}
+.dev h3{font-size:20px;margin:0}.dev .sub{color:var(--mute);font-size:14px}
+.viz{height:120px;border-radius:16px;background:var(--bg);display:grid;place-items:center;position:relative;overflow:hidden}
+.viz canvas{position:absolute;inset:0;width:100%;height:100%}
+.dev p{margin:0;color:var(--mute);font-size:15px}
+.rows{border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+.r{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0}.r b{white-space:nowrap;text-align:right}
+.pick{align-self:flex-start;background:none;border:0;color:var(--g);font:700 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;padding:10px 0;min-height:44px}
+.therm{width:22px;height:92px;border-radius:12px;background:#f1e6d4;position:relative;overflow:hidden}
+.therm i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(var(--tmp),#ffb35c);transition:height 1.6s cubic-bezier(.2,.7,.2,1)}
+.tv{position:absolute;right:18px;top:14px;font-weight:800;font-size:22px;color:var(--tmp)}
+.gauge{width:150px}
+.gauge path{fill:none;stroke-width:12;stroke-linecap:round}
+#needle{transform-origin:75px 75px;transform:rotate(-90deg);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.dev.big{grid-column:span 2}}
+@media(max-width:600px){.bento{grid-template-columns:minmax(0,1fr)}.dev.big{grid-column:auto}}
+</style>
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="center rv">
+      <h2>All four vitals, neatly in one kit</h2>
+      <p class="lead">Each device delivers a quick, non-invasive screening. Tap “Book this” on any service to add it to your enquiry.</p>
+    </div>
+    <div class="bento" id="bento"></div>
+  </div>
+</section>
+
+<style>
+.field{background:var(--bg2)}
+.field .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
+.pscene{perspective:1400px;position:relative}
+.ptilt{transform-style:preserve-3d;transform:rotateY(var(--ry,-10deg)) rotateX(var(--rx,4deg));transition:transform .3s ease-out}
+.ptilt img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:26px;display:block;border:6px solid #fff;box-shadow:0 50px 80px -40px rgba(20,50,25,.55)}
+.tagc{position:absolute;background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--sh);font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px;transform:translateZ(90px)}
+.tagc i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--lime);color:var(--g2);font-style:normal}
+.t1{left:-4%;top:10%}.t2{right:-4%;bottom:10%}
+.checks{list-style:none;padding:0;margin:22px 0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800;margin-top:1px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.stat b{display:block;font-size:clamp(30px,4vw,42px);font-weight:800;color:var(--g2);line-height:1}
+.stat span{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.field .wrap{grid-template-columns:minmax(0,1fr)}.t1{left:2%;top:-5%}.t2{right:2%;bottom:-5%}}
+</style>
+<section class="band field" id="field">
+  <div class="wrap">
+    <div class="pscene rv" id="pscene">
+      <div class="ptilt" id="ptilt">
+        <img src="phc.jpg" alt="Health worker screening an elderly patient with the Smart Health Kit at a primary health centre">
+        <div class="tagc t1"><i>✚</i>Screening at the PHC</div>
+        <div class="tagc t2"><i>♥</i>ECG on tablet in minutes</div>
+      </div>
+    </div>
+    <div class="rv">
+      <h2>Made for primary care and rural outreach</h2>
+      <p class="lead">From Ayushman Arogya Mandir and PHC desks to village camps, the kit lets health workers screen patients on the spot, without bulky equipment.</p>
+      <ul class="checks">
+        <li>One compact case carries all four devices</li>
+        <li>ECG viewable on a tablet for quick review</li>
+        <li>Non-invasive checks, comfortable for elderly patients</li>
+        <li>Readings recorded and shared for a doctor's advice</li>
+      </ul>
+      <div class="stats">
+        <div class="stat"><b data-n="4">0</b><span>vital-sign checks</span></div>
+        <div class="stat"><b data-n="1">0</b><span>portable case</span></div>
+        <div class="stat"><b data-n="0">0</b><span>needles needed</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center;margin-top:40px}
+.stage{border-radius:28px;min-height:400px;background:linear-gradient(160deg,var(--lime),#f6f9d9 60%,#fff6dc);display:grid;place-items:center;position:relative;overflow:hidden;perspective:1000px}
+.stage .num{position:absolute;right:24px;bottom:-30px;font-size:220px;font-weight:800;color:rgba(14,79,39,.1);line-height:1}
+.scard{position:relative;z-index:1;background:var(--card);border-radius:22px;padding:26px;width:min(320px,80%);box-shadow:var(--sh);text-align:center;animation:flip .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes flip{from{opacity:0;transform:rotateY(-50deg) translateZ(-60px)}}
+.scard .ico{margin:0 auto 12px;width:64px;height:64px;border-radius:20px}.scard .ico svg{width:32px;height:32px}
+.scard h3{font-size:22px}.scard p{margin:0;color:var(--mute);font-size:15px}
+.slist{display:grid;gap:12px}
+.si{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;text-align:left;background:transparent;border:1px solid transparent;border-radius:20px;padding:18px;cursor:pointer;font:inherit;color:inherit;position:relative;overflow:hidden}
+.si .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);font-weight:800}
+.si h3{font-size:19px;margin:0 0 4px}.si p{margin:0;color:var(--mute);font-size:15px}
+.si.on{background:var(--card);border-color:var(--line);box-shadow:var(--sh)}.si.on .n{background:var(--g);color:#fff}
+.si .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--g)}
+.si.on .bar{animation:fill 4s linear forwards}
+@keyframes fill{to{width:100%}}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.stage{min-height:300px}}
+</style>
+<section class="band" id="steps">
+  <div class="wrap">
+    <div class="center rv">
+      <h2>Your health check, in 3 easy steps</h2>
+      <p class="lead">From your call to your readings, the process is simple.</p>
+    </div>
+    <div class="steps rv">
+      <div class="stage" id="stage"></div>
+      <div class="slist" id="slist"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.wc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;transition:transform .3s,box-shadow .3s}
+.wc:hover{transform:translateY(-6px);box-shadow:var(--sh)}
+.wc .ico{--c:var(--g);margin-bottom:14px}
+.wc h3{font-size:19px;margin-bottom:6px}.wc p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.who{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="who" style="padding-top:0">
+  <div class="wrap">
+    <div class="center rv"><h2>Who it's for</h2><p class="lead">The kit travels, so screening happens wherever people are.</p></div>
+    <div class="who" id="whoGrid"></div>
+  </div>
+</section>
+
+<style>
+.faqw{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px}
+.cats{display:grid;gap:8px;align-content:start}
+.cat{display:flex;justify-content:space-between;align-items:center;background:transparent;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font:600 15px "Plus Jakarta Sans",sans-serif;color:var(--ink);cursor:pointer;min-height:48px}
+.cat.on{background:var(--card);border-color:var(--g);color:var(--g2)}
+.ask{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:12px;text-align:center}
+.ask p{color:var(--mute);font-size:14px;margin:6px 0 14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;padding:0 20px}
+summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font-weight:700;font-size:16px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:12px;font-size:26px;color:var(--g);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 18px;color:var(--mute)}
+@media(max-width:800px){.faqw{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.ask{grid-column:1/-1}}
+@media(max-width:420px){.cats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="faq" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="rv"><h2>Frequently asked questions</h2><p class="lead">Quick answers about our services, bookings and readings.</p></div>
+    <div class="faqw rv">
+      <div class="cats" id="cats">
+        <div class="ask"><b>Have a different question?</b><p>Our team is happy to help.</p><a class="btn pri" href="tel:+917672969031">Call us</a></div>
+      </div>
+      <div id="faqs"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cta3{perspective:1600px}
+.gpanel{background:radial-gradient(800px 400px at 80% 0,#2fbf5f,transparent 60%),linear-gradient(160deg,#1f9d47,#0e4f27);color:#fff;border-radius:36px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);transform:rotateX(var(--crx,14deg)) scale(var(--cs,.94));transform-origin:50% 100%;transition:transform .2s ease-out;box-shadow:0 50px 90px -50px rgba(14,79,39,.8)}
+.gpanel h2{font-size:clamp(30px,4.4vw,50px)}
+.gpanel .lead{color:#d8f5df}
+.info{display:grid;gap:12px;margin-top:24px}
+.info a{display:flex;gap:14px;align-items:flex-start;text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px;transition:background .2s}
+.info a:hover{background:rgba(255,255,255,.2)}
+.info svg{flex:none;width:24px;height:24px;margin-top:2px}
+.info small{display:block;color:#c5ecd0;font-size:13px}.info b{font-size:17px}
+form{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
+form h3{font-size:24px;margin:0}
+label{font-weight:700;font-size:14px;display:grid;gap:6px}
+input,select,textarea{font:16px "Plus Jakarta Sans",sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--g);outline:none;box-shadow:0 0 0 3px #1f9d4733}
+textarea{min-height:90px;resize:vertical}
+.svc{display:flex;flex-wrap:wrap;gap:8px}
+.svc label{display:inline-flex;flex-direction:row;align-items:center;gap:8px;font-weight:600;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;min-height:44px;background:var(--bg)}
+.svc label:has(input:checked){border-color:var(--g);background:#eaf7e6}
+.svc input{width:18px;height:18px;padding:0;accent-color:var(--g)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.err{color:var(--ecg);font-size:14px;font-weight:600;min-height:1em;margin:0}
+.done{display:none;background:#eaf7e6;border:1px solid var(--g);border-radius:14px;padding:14px;font-size:15px}
+.done.show{display:block}.done .cta{justify-content:flex-start;margin-top:10px}
+@media(max-width:900px){.gpanel{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}.gpanel{border-radius:26px}}
+</style>
+<section class="band cta3" id="contact">
+  <div class="wrap gpanel" id="gpanel">
+    <div>
+      <h2>Book a health screening, wherever you are.</h2>
+      <p class="lead">Call, WhatsApp or send an enquiry. We will confirm your visit and the services you need.</p>
+      <div class="info">
+        <a href="tel:+917672969031"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span><small>Phone</small><b>+91 76729 69031</b></span></a>
+        <a href="tel:+919011666349"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span><small>Phone</small><b>+91 90116 66349</b></span></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Thoptewadi+Korhale+Budruk+Baramati+Pune+412103"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span><small>Address (open in Maps)</small><b>Thoptewadi, Korhale B.K., Tal. Baramati, Pune, Maharashtra 412103</b></span></a>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <h3>Enquiry form</h3>
+      <div class="two">
+        <label>Full name<input id="fName" autocomplete="name" required></label>
+        <label>Mobile number<input id="fPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit number" required></label>
+      </div>
+      <div><label style="margin-bottom:8px">Services needed</label><div class="svc" id="fSvc"></div></div>
+      <div class="two">
+        <label>Visit type<select id="fType"><option>Home visit</option><option>Clinic / hospital</option><option>Primary health centre</option><option>Health camp</option><option>School / college</option><option>Corporate / office</option></select></label>
+        <label>Number of people<input id="fCount" type="number" min="1" value="1"></label>
+      </div>
+      <label>Message (optional)<textarea id="fMsg" placeholder="Preferred date, time or location"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn pri" type="submit">Prepare enquiry</button>
+      <div class="done" id="done" aria-live="polite">
+        Your enquiry is ready. Send it to us on WhatsApp, or copy it and share it any way you like.
+        <div class="cta"><a class="btn pri" id="wa" href="#">Open WhatsApp</a><button class="btn ghost" type="button" id="copy">Copy text</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{padding:10px max(5vw,16px) 36px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:24px}
+footer a{text-decoration:none;color:var(--ink);font-weight:600}
+</style>
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> SSD Solution. Screening readings are not a diagnosis; please consult a doctor.</span>
+    <span><a href="tel:+917672969031">+91 76729 69031</a> · <a href="tel:+919011666349">+91 90116 66349</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(pointer: fine)').matches;
+
+const loader=$('loader'),pct=$('pct');
+const endLoad=()=>{loader.classList.add('out');setTimeout(()=>loader.remove(),1100)};
+if(still){loader.remove()}else{
+  const t0=performance.now(),dur=1700;
+  const step=now=>{const p=Math.min(1,(now-t0)/dur);pct.firstChild.nodeValue=Math.round(p*100);p<1?requestAnimationFrame(step):setTimeout(endLoad,250)};
+  requestAnimationFrame(step);
+}
+
+const icons={
+  ecg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-5 4 10 2-6 2 3h6"/></svg>',
+  bp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="13" height="14" rx="3"/><path d="M5.5 9.5h6M5.5 13h4"/><circle cx="19" cy="12" r="3"/></svg>',
+  tmp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg>',
+  spo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="5"/><path d="M9 9h6M9 13h4"/></svg>'
+};
+const services=[
+  {id:'ecg',name:'ECG',sub:'Heart rhythm',c:'var(--ecg)',big:1,desc:'Records the electrical activity of the heart through skin electrodes, viewable on a tablet. Useful for spotting irregular rhythms worth reviewing with a doctor.',
+   viz:'<canvas class="trace" data-c="#e5484d"></canvas>',ranges:[['Resting heart rate (adult)','60–100 bpm'],['Rhythm','Regular sinus rhythm']]},
+  {id:'bp',name:'Blood pressure',sub:'Digital BP monitor',c:'var(--bp)',desc:'An automatic upper-arm cuff measures systolic and diastolic pressure with pulse.',
+   viz:'<svg class="gauge" viewBox="0 0 150 90"><path d="M15 75a60 60 0 0 1 120 0" stroke="#e6ecf5"/><path d="M15 75a60 60 0 0 1 60-60" stroke="#8fd19e"/><path d="M75 15a60 60 0 0 1 42 17" stroke="#f6c453"/><path d="M117 32a60 60 0 0 1 18 43" stroke="#ef8a8a"/><line id="needle" x1="75" y1="75" x2="75" y2="26" stroke="#14261b" stroke-width="4" stroke-linecap="round"/><circle cx="75" cy="75" r="6" fill="#14261b"/></svg>',
+   ranges:[['Normal','Below 120/80 mmHg'],['Elevated','120–129 / below 80'],['High','130/80 or higher']]},
+  {id:'tmp',name:'Temperature',sub:'Infrared thermometer',c:'var(--tmp)',desc:'A non-contact forehead thermometer gives a hygienic reading in about a second.',
+   viz:'<div class="therm"><i id="tFill"></i></div><span class="tv">36.7 °C</span>',ranges:[['Normal (adult)','36.1–37.2 °C'],['Fever','38.0 °C or higher']]},
+  {id:'spo',name:'Pulse oximeter',sub:'SpO₂ and pulse',c:'var(--spo)',big:1,desc:'A fingertip clip shows blood oxygen saturation and pulse rate in seconds, a quick check of how well oxygen reaches the body.',
+   viz:'<canvas class="trace" data-c="#1f9d47" data-k="pleth"></canvas>',ranges:[['Normal SpO₂','95–100%'],['Pulse rate (adult)','60–100 bpm']]}
+];
+$('bento').innerHTML=services.map(s=>`<article class="dev rv${s.big?' big':''}" style="--c:${s.c}">
+  <div class="hd"><span class="ico">${icons[s.id]}</span><div><h3>${s.name}</h3><span class="sub">${s.sub}</span></div></div>
+  <div class="viz">${s.viz}</div><p>${s.desc}</p>
+  <div class="rows">${s.ranges.map(r=>`<div class="r"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
+  <button class="pick" data-s="${s.name}">Book this →</button></article>`).join('');
+$('fSvc').innerHTML=services.map(s=>`<label><input type="checkbox" value="${s.name}">${s.name}</label>`).join('');
+
+$('mq').innerHTML=Array(2).fill(['ECG screening','Blood pressure','Temperature','Pulse oximetry','Home visits','Primary health centres','Health camps','Schools and colleges','Corporate wellness'].map(t=>`<span>${t}</span>`).join('')).join('');
+
+const who=[
+  ['Primary health centres','Screen OPD patients quickly at PHCs and Arogya Mandirs.','M3 21V8l9-5 9 5v13M9 21v-6h6v6M12 7v4M10 9h4'],
+  ['Clinics and hospitals','Add vitals screening to OPD and outreach without extra equipment.','M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z'],
+  ['Home care','Checks for elderly or recovering family members at home.','M3 11l9-8 9 8M5 10v11h14V10'],
+  ['Health camps','Screen many people at village and community camps.','M3 20l9-16 9 16zM12 20v-6'],
+  ['Schools and colleges','Routine wellness checks for students and staff.','M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5'],
+  ['Corporate wellness','On-site screening days for employees.','M4 7h16v13H4zM9 7V4h6v3']
+];
+$('whoGrid').innerHTML=who.map((w,i)=>`<div class="wc rv" style="transition-delay:${i%3*90}ms"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="${w[2]}"/></svg></span><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
+
+const steps=[
+  ['Book a visit','Call, WhatsApp or fill in the enquiry form with the services and location you need.','M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z'],
+  ['Quick screening','Our team runs ECG, BP, temperature and SpO₂ checks with the kit in a few minutes per person.','M2 12h4l2-5 4 10 2-6 2 3h6'],
+  ['Get your readings','Readings are recorded and shared so you can discuss them with your doctor.','M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9']
+];
+$('slist').innerHTML=steps.map((s,i)=>`<button class="si" data-i="${i}"><span class="n">${i+1}</span><span><h3>${s[0]}</h3><p>${s[1]}</p></span><i class="bar"></i></button>`).join('');
+let cur=0,timer=null;
+const showStep=i=>{
+  cur=i;const s=steps[i];
+  $('slist').querySelectorAll('.si').forEach((b,j)=>b.classList.toggle('on',j===i));
+  $('stage').innerHTML=`<span class="num">${i+1}</span><div class="scard"><span class="ico" style="--c:var(--g)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${s[2]}"/></svg></span><h3>${s[0]}</h3><p>${s[1]}</p></div>`;
+  clearTimeout(timer);if(!still)timer=setTimeout(()=>showStep((cur+1)%steps.length),4000);
+};
+$('slist').addEventListener('click',e=>{const b=e.target.closest('.si');if(b)showStep(+b.dataset.i)});
+showStep(0);
+
+const faqs={
+  General:[['What services does the Smart Health Kit offer?','Four screenings: ECG, blood pressure, body temperature and pulse oximetry (SpO₂ and pulse rate).'],['Are the tests painful?','No. All four checks are non-invasive: skin electrodes, an arm cuff, a forehead thermometer and a fingertip clip.'],['Who can use the kit?','Primary health centres, clinics, home-care teams, health camps, schools and workplaces.']],
+  Booking:[['Do you visit homes?','Yes. Choose "Home visit" in the enquiry form or call us, and we will confirm a time.'],['Can you run a health camp for our village, school or company?','Yes. Tell us the location and approximate number of people, and we will plan the visit.'],['How do I book?','Call +91 76729 69031 or +91 90116 66349, or fill in the enquiry form and send it on WhatsApp.']],
+  Readings:[['Is this a diagnosis?','No. These are screening readings. Please share them with a doctor, who will interpret them and advise you.'],['Will I get my readings?','Yes. Readings are recorded and shared with you after the screening.']]
+};
+const cats=$('cats');
+cats.insertAdjacentHTML('afterbegin',Object.keys(faqs).map(k=>`<button class="cat" data-k="${k}">${k}<span>→</span></button>`).join(''));
+const showCat=k=>{
+  cats.querySelectorAll('.cat').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  $('faqs').innerHTML=faqs[k].map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+};
+cats.addEventListener('click',e=>{const b=e.target.closest('.cat');if(b)showCat(b.dataset.k)});
+showCat('General');
+
+const traces=[...document.querySelectorAll('canvas.trace')].map(cv=>({cv,ctx:cv.getContext('2d'),c:cv.dataset.c,k:cv.dataset.k,pts:[],x:0,t:0}));
+const tro=new ResizeObserver(es=>es.forEach(en=>{const tr=traces.find(t=>t.cv===en.target),r=en.contentRect,d=devicePixelRatio||1;tr.cv.width=r.width*d;tr.cv.height=r.height*d;tr.ctx.setTransform(d,0,0,d,0,0);tr.pts=[];tr.x=0}));
+traces.forEach(t=>tro.observe(t.cv));
+const ecgBeat=p=>p<.1?Math.sin(p/.1*Math.PI)*.12:p<.16?0:p<.18?-.15:p<.21?1:p<.24?-.3:p<.4?0:p<.56?Math.sin((p-.4)/.16*Math.PI)*.25:0;
+const pleth=p=>p<.3?Math.sin(p/.3*Math.PI/2):p<.45?1-(p-.3)/.15*.55+Math.sin((p-.3)/.15*Math.PI)*.12:.45*(1-(p-.45)/.55);
+const draw=()=>{
+  for(const tr of traces){
+    const w=tr.cv.clientWidth,h=tr.cv.clientHeight;if(!w)continue;
+    const f=tr.k==='pleth'?pleth:ecgBeat;
+    for(let k=0;k<2;k++){tr.t+=1/60;tr.pts[Math.floor(tr.x)]=h*.7-f((tr.t%1.3)/1.3)*h*.55;tr.x=(tr.x+1)%w}
+    const c=tr.ctx;c.clearRect(0,0,w,h);c.strokeStyle=tr.c;c.lineWidth=2.2;c.lineJoin='round';c.beginPath();
+    let pen=false;
+    for(let i=0;i<w;i++){const y=tr.pts[i];if(y==null||(i>=tr.x&&i<tr.x+16)){pen=false;continue}pen?c.lineTo(i,y):c.moveTo(i,y);pen=true}
+    c.stroke();
+  }
+  if(!still)requestAnimationFrame(draw);
+};
+if(still)traces.forEach(t=>{for(let i=0;i<600;i++){t.t+=1/60;t.pts[i]=null}});
+requestAnimationFrame(draw);
+
+const setV=(id,v,u)=>{const el=$(id);el.firstChild.nodeValue=v;el.lastChild.textContent=u};
+const jit=(b,r)=>b+Math.round((Math.random()*2-1)*r);
+const ringTo=v=>$('spRing').style.strokeDashoffset=157*(1-v/100);
+ringTo(98);
+if(!still)setInterval(()=>{const sp=jit(98,1);setV('vSp',sp,'%');ringTo(sp);setV('vBp',jit(118,3)+'/'+jit(78,2),'mmHg');setV('vT',(36.6+Math.random()*.2).toFixed(1),'°C')},2200);
+
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting)return;const el=en.target;el.classList.add('in');io.unobserve(el);
+  if(el.querySelector('#needle'))setTimeout(()=>$('needle').style.transform='rotate(-22deg)',300);
+  if(el.querySelector('#tFill'))setTimeout(()=>$('tFill').style.height='62%',300);
+  el.querySelectorAll('[data-n]').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const up=now=>{const p=Math.min(1,(now-t0)/1200);b.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(up)};requestAnimationFrame(up)});
+}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const tilt=$('tilt'),scene=$('scene'),ptilt=$('ptilt'),gp=$('gpanel');
+let mx=0,my=0;
+const onScroll=()=>{
+  const vh=innerHeight,r=scene.getBoundingClientRect();
+  const p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.9)));
+  tilt.style.setProperty('--rx',(20*(1-p)+my*-5).toFixed(2)+'deg');tilt.style.setProperty('--ry',(mx*7).toFixed(2)+'deg');
+  const g=gp.getBoundingClientRect(),q=Math.min(1,Math.max(0,(vh-g.top)/(vh*.6)));
+  gp.style.setProperty('--crx',(14*(1-q)).toFixed(2)+'deg');gp.style.setProperty('--cs',(.94+.06*q).toFixed(3));
+};
+if(!still){
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+  if(fine){
+    scene.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;onScroll()});
+    scene.addEventListener('pointerleave',()=>{mx=my=0;onScroll()});
+    $('pscene').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();ptilt.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*16).toFixed(2)+'deg');ptilt.style.setProperty('--rx',(-((e.clientY-r.top)/r.height-.5)*10).toFixed(2)+'deg')});
+    $('pscene').addEventListener('pointerleave',()=>{ptilt.style.setProperty('--ry','-10deg');ptilt.style.setProperty('--rx','4deg')});
+    document.querySelectorAll('.dev').forEach(d=>{
+      d.addEventListener('pointermove',e=>{const r=d.getBoundingClientRect();d.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*10}deg) translateY(-4px)`});
+      d.addEventListener('pointerleave',()=>d.style.transform='');
+    });
+  }
+}else{tilt.style.setProperty('--rx','0deg');gp.style.setProperty('--crx','0deg');gp.style.setProperty('--cs','1')}
+
+const menu=$('menu'),links=$('links');
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+['services','field','steps','faq','contact'].forEach(id=>spy.observe($(id)));
+
+const KEY='shk-enquiry',f=$('form'),ids=['fName','fPhone','fType','fCount','fMsg'];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(read()))}catch(e){console.warn('Could not save draft',e)}};
+const read=()=>{const d={};ids.forEach(i=>d[i]=$(i).value.trim());d.svc=[...f.querySelectorAll('#fSvc input:checked')].map(c=>c.value);return d};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forEach(i=>{if(d[i]!=null)$(i).value=d[i]});
+  (d.svc||[]).forEach(v=>{const c=f.querySelector(`#fSvc input[value="${CSS.escape(v==='BP'?'Blood pressure':v==='Temp'?'Temperature':v)}"]`);if(c)c.checked=true})}catch(e){console.warn('Saved enquiry unavailable',e)}
+$('bento').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;const c=f.querySelector(`#fSvc input[value="${CSS.escape(b.dataset.s)}"]`);c.checked=true;save();$('contact').scrollIntoView({behavior:still?'auto':'smooth'})});
+f.addEventListener('input',()=>{save();$('done').classList.remove('show')});
+let text='';
+f.addEventListener('submit',e=>{
+  e.preventDefault();const d=read(),err=$('err');
+  if(!d.fName)return err.textContent='Please enter your name.';
+  if(!/^[6-9]\d{9}$/.test(d.fPhone))return err.textContent='Please enter a valid 10-digit mobile number.';
+  if(!d.svc.length)return err.textContent='Please select at least one service.';
+  err.textContent='';
+  text=`Hello SSD Solution, I would like to book a Smart Health Kit service.\nName: ${d.fName}\nMobile: ${d.fPhone}\nServices: ${d.svc.join(', ')}\nVisit type: ${d.fType}\nPeople: ${d.fCount||1}`+(d.fMsg?`\nMessage: ${d.fMsg}`:'');
+  $('wa').href='https://wa.me/917672969031?text='+encodeURIComponent(text);
+  $('done').classList.add('show');
+});
+$('copy').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText(text);e.target.textContent='Copied'}catch(x){e.target.textContent='Copy failed';console.warn(x)}
+  setTimeout(()=>e.target.textContent='Copy text',1800);
+});
+$('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
