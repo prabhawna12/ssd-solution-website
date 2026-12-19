@@ -74,9 +74,9 @@ a{color:inherit}
   <div class="wrap">
     <a class="brand" href="#top"><img src="logo-t.png" alt="SSD Solution logo">SSD Solution</a>
     <div class="links" id="links">
-      <a href="#services">Services</a><a href="#field">In the field</a><a href="#steps">How it works</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      <a href="#services">Services</a><a href="#field">In the field</a><a href="#steps">How it works</a><a href="#faq">FAQ</a><a href="#staff">Lab login</a><a href="#contact">Contact</a>
     </div>
-    <a class="btn pri" href="#contact">Book a check</a>
+    <a class="btn pri" href="app/">Lab login</a>
     <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
   </div>
 </nav>
@@ -117,7 +117,7 @@ a{color:inherit}
     <span class="pill"><i><b style="background:var(--ecg)"></b><b style="background:var(--bp)"></b><b style="background:var(--tmp)"></b><b style="background:var(--spo)"></b></i>ECG · BP · Temp · SpO₂ in one kit</span>
     <h1>Your health, checked anywhere.</h1>
     <p class="lead">A portable Smart Health Kit that brings four essential vital-sign checks to clinics, primary health centres, homes and health camps, in minutes.</p>
-    <div class="cta"><a class="btn pri" href="#contact">Book a health check →</a><a class="btn ghost" href="#services">Explore services</a></div>
+    <div class="cta"><a class="btn pri" href="#contact">Book a health check →</a><a class="btn ghost" href="app/">Lab login / Register</a></div>
     <div class="scene" id="scene">
       <div class="tilt" id="tilt">
         <img src="kit.jpg" alt="Smart Health Kit case with ECG unit, BP monitor, thermometer and pulse oximeter">
@@ -320,7 +320,49 @@ textarea{min-height:90px;resize:vertical}
 .done.show{display:block}.done .cta{justify-content:flex-start;margin-top:10px}
 @media(max-width:900px){.gpanel{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}.gpanel{border-radius:26px}}
+.staff{background:var(--bg2)}
+.staff .wrap{text-align:center}
+.staffcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 20px;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scard h3{font-size:19px;font-weight:800;margin:4px 0 0}
+.scard p{color:var(--mut);font-size:14px;margin:0 0 12px;min-height:40px}
+.scard .btn{width:100%}
+.sic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff}
+@media(max-width:760px){.staffcards{grid-template-columns:minmax(0,1fr)}.scard p{min-height:0}}
 </style>
+<section class="band staff" id="staff">
+  <div class="wrap">
+    <span class="pill">For labs &amp; staff</span>
+    <h2>Run screenings &amp; manage your lab</h2>
+    <p class="lead">Lab technicians and admins use the SSD Screening app — on this website or on an Android phone.</p>
+    <div class="staffcards">
+      <div class="scard">
+        <div class="sic" style="background:var(--g)">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+        </div>
+        <h3>Lab login / Register</h3>
+        <p>Register your lab or log in with your mobile OTP to run patient screenings.</p>
+        <a class="btn pri" href="app/">Open login / register</a>
+      </div>
+      <div class="scard">
+        <div class="sic" style="background:#0f766e">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Admin panel</h3>
+        <p>Admins manage labs and view reports. Authorised admin numbers only.</p>
+        <a class="btn ghost" href="app/">Open admin</a>
+      </div>
+      <div class="scard">
+        <div class="sic" style="background:#2563eb">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+        </div>
+        <h3>Download Android app</h3>
+        <p>Install the SSD Screening app (APK) to use the ECG device and offline screening.</p>
+        <a class="btn pri" href="https://expo.dev/artifacts/eas/yfaMRJzUpnecEbDVb0BjuY7vVP4cWlDoqfT6VVJCwq0.apk">Download APK</a>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="band cta3" id="contact">
   <div class="wrap gpanel" id="gpanel">
     <div>
